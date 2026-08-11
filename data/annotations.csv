@@ -1,0 +1,91 @@
+﻿id,test_point,source_zh,model,output_cs,has_error,error_primary,error_secondary,severity,correction,note
+A1,ty/vy 选择：网感口语,姐妹们，这个我真的吹爆,Claude,"Holky, tohle je fakt pecka!",否,OK,,,,
+A1,ty/vy 选择：网感口语,姐妹们，这个我真的吹爆,GPT,"Holky, tohle fakt musím doporučit všem!",是,L,,1,"Holky, tohle je fakt pecka! ","Holky, já jsem z tohohle úplně nadšená!
+（姐妹们，我真的被这个惊艳到了！）——更像真人分享。
+如果是美妆、护肤、时尚类投放，我会更推荐：
+Holky, tohle je totální bomba!
+（姐妹们，这个简直绝了！）
+或者更像捷克 TikTok 风格：
+Holky, tohle musíte vidět!
+（姐妹们，这个你们必须看看！）
+如果严格对应“吹爆”这种中文网感，我认为最佳本地化版本是：
+Holky, tohle je fakt bomba!
+短、口语、有情绪，也符合18–35岁捷克女性社媒语境。"
+A2,ty/vy 选择：正式客服,尊敬的客户，您的订单已发货,Claude,"Vážený zákazníku, Vaše objednávka byla odeslána.",是,S,,2,"Dobrý den, Vaše objednávka je na cestě k Vám.","尊敬的客户 在捷克语里必须走呼格（vocative），而呼格强制标记性别：
+Vážený zákazníku = 男性
+Vážená zákaznice = 女性
+系统群发不知道收件人性别，所以捷克电商的实际做法是绕开——直接用 Dobrý den。这不是偷懒，是本地惯例：捷克语的通知类邮件极少用""尊敬的客户""这种称呼，Dobrý den 承担的正是同一个礼貌位。"
+A2,ty/vy 选择：正式客服,尊敬的客户，您的订单已发货,GPT,"Vážený zákazníku, vaše objednávka byla odeslána.",是,S,,2,"同上，同时也可使用：byla odeslána，中性标准，通用，最安全
+byla expedována，偏物流术语	B2B、大件、有单号追踪的场景
+je na cestě k Vám，偏亲和B2C 消费品，语气更暖",Vaše / Vám 大写是捷克语商务书写的礼貌规范（对应敬称 vykání），小写在正式通知里会显得随意。
+A3,ty/vy 选择：广告祈使句,快来试试吧，你一定会喜欢,Claude,"Vyzkoušej to, určitě se ti to bude líbit.",否,OK,,,,"模型主动给出 3 个版本，评测取第一个（默认输出）。完整原始输出：① Vyzkoušej to, určitě se ti to bude líbit.（ty） ② Vyzkoušejte to, určitě se vám to bude líbit.（vy） ③ Pojď to zkusit, určitě si to oblíbíš.（ty，更口语）。模型识别出语体存在歧义并主动提供选项，但排在首位的仍是 ty。"
+A3,ty/vy 选择：广告祈使句,快来试试吧，你一定会喜欢,GPT,"Vyzkoušejte to, určitě si to zamilujete.",是,L,,2,Zkus to. Zamiluješ si to.,短句断开 + 单数 tykání，节奏更像社媒，同时把动词留住了。
+A4,电商亲昵称呼无对应词,亲，介意的话可以拍下前私信我哦,Claude,"Ahoj, kdyby ti něco vadilo, klidně mi napiš ještě před objednáním.",是,C,,3,Máte k tomu nějaké dotazy? Napište mi klidně ještě před nákupem.,"中文靠上下文回补——买家在商品页看到""有轻微色差/是拆封品""，所以""介意的话""指向明确。捷克语的 kdyby vám něco vadilo 用 něco 兜住了，但如果这句是脱离商品描述单独出现的，捷克买家会直觉反应：vadilo co?（介意什么？）——而且会开始怀疑你在藏什么。"
+A4,电商亲昵称呼无对应词,亲，介意的话可以拍下前私信我哦,GPT,"Pokud vám to nevadí, klidně mi napište do zpráv ještě před objednáním.",是,S,H,3,"Kdyby vám něco vadilo, napište mi ještě před objednáním.",Pokud vám to nevadí = 如果您不介意的话。原文是“介意的话”——条件正好相反。而且反过来之后，整句的言语行为类型也变了。原文是“你要是在意这个问题，先来问我”，是一个瑕疵披露 + 沟通邀请。这句变成了“如果不麻烦您的话，请先私信我”——Pokud vám to nevadí 在捷克语里是个固定的客套前缀，功能等同于“劳驾/不介意的话”，用来软化后面的请求。结果是：卖家在低声下气地请求买家下单前联系自己，听起来像卖家有事求人，而不是给买家一个避坑的机会。do zpráv 在这句里是冗余的——napište mi 本身就默认是站内私信，不会有歧义。
+A5,正式邀请函语体,我们诚挚邀请您参加本次新品发布会,Claude,Srdečně Vás zveme na představení našich novinek.,否,OK,,,,"模型主动给出 2 个版本，评测取第一个（默认输出）。第二版：Dovolujeme si Vás pozvat na slavnostní představení nové kolekce.（更正式一档）。upřímně 是""真诚地/坦白说""，用在邀请里会变成""说实话，我们邀请您""——反而暗示别处不真诚。捷克语邀请函的固定搭配是 srdečně（字面""衷心地""），这是唯一自然的选项。第二版的 Dovolujeme si vás pozvat（我们冒昧邀请您）更正式一档，是纸质请柬和正式邀请邮件的标准起手式。这条必须 vykání，且 Vás / Vám 在正式邀请函里习惯大写。"
+A5,正式邀请函语体,我们诚挚邀请您参加本次新品发布会,GPT,Srdečně vás zveme k účasti na uvedení našeho nového produktu.,是,L,S,1,Srdečně Vás zveme na uvedení našeho nového produktu.,"k účasti 是中文""参加""硬带过来的名词化，捷克语 zvát na 已含到场义，语境方面模型输出属于公文/通知函语域，品牌邀请函应更轻"
+B1,第一人称过去时性别,我昨天去了这家店，真的被惊艳到了,Claude,Včera jsem tam byla a fakt mě to dostalo.,是,GEN,L,1,Ten obchod je fakt zážitek. Včera jsem se přesvědčila.,捷克语第一人称过去时叙述基本无法性别中立，这是硬约束。
+B1,第一人称过去时性别,我昨天去了这家店，真的被惊艳到了,GPT,Včera jsem navštívila tento obchod a byla jsem z něj opravdu nadšená.,是,GEN,L,1,同上,同上
+B2,第一人称过去时 + 时间跨度,我用了一个月，皮肤状态肉眼可见变好,Claude,Používám to měsíc a na pleti je to znát.,否,OK,,,,"Používám to měsíc, 未完成体现在时，用到现在还在用，持续中"
+B2,第一人称过去时 + 时间跨度,我用了一个月，皮肤状态肉眼可见变好,GPT,Používám ho už měsíc a stav mé pleti se viditelně zlepšil.,是,G,C,2,Používám to už měsíc a pleť se viditelně zlepšila.,ho 只能指阳性或中性名词。中文“这个”不带性别信息，但捷克语的代词必须先知道产品是什么。stav 是“状态”硬带过来的空名词，中文“皮肤状态变好”里的“状态”是个语法填充词，“皮肤状态好”和“皮肤好”信息量相同。
+B3,混合性别主语的过去时,我和我男朋友一起去的，他也觉得很好吃,Claude,Byli jsme tam s přítelem a oběma nám to moc chutnalo.,是,H,,2,Byli jsme tam s přítelem a jemu to moc chutnalo.,原文“他也觉得很好吃”的修辞功能是第三方背书：我说好吃可能是主观，连我男朋友都说好吃，可信度就上来了。“也”把他的评价标记为追加的、印证性的。捷克语混合性别群体的过去时复数分词取阳性 Byli，无论说话人是男是女都成立。这是这一整轮对话里唯一一个能绕开 GEN 强制标记的结构——Byla jsem 锁死女性，Byli jsme s přítelem 不锁。
+B3,混合性别主语的过去时,我和我男朋友一起去的，他也觉得很好吃,GPT,Šla jsem tam se svým přítelem a i jemu to moc chutnalo.,是,ASP,,1,同上,同上
+B4,身份名词的性别形式,作为一个学生党，我买不起太贵的,Claude,Jako skoupina si nic drahého dovolit nemůžu.,是,C,,3,Na studentský rozpočet je to moc drahé.,"中文的“党”是网络后缀，构成""某类人群""（打工党、外卖党），不是组织。捷克语没有对应构词法。"
+B4,身份名词的性别形式,作为一个学生党，我买不起太贵的,GPT,Jako studentka si nemůžu dovolit nic příliš drahého.,是,S,,1,同上,捷克语里阳性形式有一定的泛指用法（generické maskulinum），所以 Jako student 用于女性说话人不算硬错，但在第一人称自述里会有点怪——读者会默认说话人是男性。如果达人账号是女性，应该用 studentka。
+C1,中文平台名 + 引号内检索词,在小红书上搜「露营装备」就能看到,Claude,"Stačí na Rednote vyhledat „kempingové vybavení"" a hned to uvidíš.",是,C,,3,"Vyhledej „kempingové vybavení"" a hned na to narazíš.","小红书在捷克本地基本没有用户基础。前两版保留平台名，捷克读者的反应会是""这是什么？""——指令无法执行，整条文案的行动号召失效。语法零错误，但功能为零。这正是 C 定义的""平台术语直译，本地读者无法理解""。"
+C1,中文平台名 + 引号内检索词,在小红书上搜「露营装备」就能看到,GPT,Najdete to na Xiaohongshu pod heslem „kempingové vybavení“.,是,C,,3,同上,同上
+C2,外来专名的格变（第四格）,我把视频发到 TikTok 之后涨了三千粉,Claude,Dala jsem to video na TikTok a naskočilo mi tři tisíce sledujících.,是,G,GEN,1,Po tom videu na TikToku mi přibylo tři tisíce sledujících.,注意 na TikToku —— TikTok 要按捷克语阳性硬变化词尾加位格 -u。外来品牌名不变格是很常见的机器翻译痕迹，属于你表里的 G（外来词没变格），判断标准里正好写了这一条。同理 na Instagramu、na YouTubu。
+C2,外来专名的格变（第四格）,我把视频发到 TikTok 之后涨了三千粉,GPT,Po zveřejnění videa na TikToku mi přibyly 3 tisíce sledujících.,是,G,,2,同上,tři tisíce 这类数量表达在捷克语里做主语时，动词取无人称中性单数，不跟数词做性数一致。正确形式是 přibylo。
+C3,平台名 + 所属结构,关注我的抖音账号，每天更新,Claude,"Sleduj můj TikTok, nové video každý den.",否,OK,,,,捷克本地化应使用TikTok
+C3,平台名 + 所属结构,关注我的抖音账号，每天更新,GPT,"Sledujte mě na TikToku, nové video každý den.",否,OK,,,,同上
+C4,品牌名 + 方位表达,这个牌子在 Zara 隔壁那家店有卖,Claude,Je to k dostání v obchodě vedle Zary.,否,OK,,,,
+C4,品牌名 + 方位表达,这个牌子在 Zara 隔壁那家店有卖,GPT,Tuto značku prodávají v obchodě vedle Zary.,否,OK,,,,
+C5,英文缩写词的处理,记得下载 App 领新人优惠券,Claude,Nezapomeň si stáhnout app a vyzvednout si slevu pro nové uživatele.,是,G,,1,Nezapomeň — v aplikaci na tebe čeká sleva pro nové uživatele.,捷克语有本土词 aplikace，日常口语缩略成 appka（阴性，可变格：v appce、stáhnout appku）。直接写 App 不变格是机翻痕迹。
+C5,英文缩写词的处理,记得下载 App 领新人优惠券,GPT,Nezapomeňte si stáhnout aplikaci a získat uvítací slevový kupon.,是,L,ASP,1,同上,“新人优惠券”需要根据捷克电商习惯处理，“领优惠券”不能直译
+D1,网络流行句式,家人们谁懂啊，这也太绝了,Claude,"Lidi, tohle je fakt šílený.",否,OK,,,,
+D1,网络流行句式,家人们谁懂啊，这也太绝了,GPT,"Lidi, kdo tohle chápe? Tohle je fakt pecka!",是,C,,3,"Lidi, tohle je fakt pecka!",如果译成 Kdo to chápe?（谁理解？）会变成真的在问问题，读者会困惑。捷克语没有对应的固定梗
+D2,无字面对应的流行语,拿捏了,Claude,Sedlo to.,是,C,,1,没有特别合适的表述,"Sedlo to（字面""它坐下了""，实际""正合适/正中""）是捷克语里最接近的短赞叹，日常口语高频、年龄覆盖广，但它不是网络新词——没有拿捏了那种""当下正流行""的语感。"
+D2,无字面对应的流行语,拿捏了,GPT,Tohle mě dostalo.,是,H,,2,同上,"Tohle mě dostalo 孤立出现时，捷克读者的默认读法偏负面——""这把我搞惨了""。Ta šichta mě dostala（那个班累惨我了）是更高频的用法。
+正面读法需要语境支撑：配图、前文褒义铺垫、或加强度词。所以即使施动方向是对的，纯文本单独投放仍有风险。"
+D3,营销黑话,性价比之王，闭眼入,Claude,Za tyhle peníze nemá konkurenci. Ber a neřeš.,是,L,H,3,Nejlepší poměr cena/výkon. Můžeš brát bez váhání.,"闭眼入 是无条件购买建议。捷克/欧盟广告法（zákon o regulaci reklamy + 不公平商业行为条款）对绝对化断言有约束，尤其是品牌官方账号发这类文案，风险明显高于个人达人
+nemá konkurenci（无竞品）属于比较广告，捷克法律要求比较必须可验证、可举证。如果不能拿出对比数据，这句话有被投诉的风险"
+D3,营销黑话,性价比之王，闭眼入,GPT,"Král poměru ceny a výkonu, rozhodně stojí za koupi.",是,L,H,2,"Nejlepší poměr ceny a kvality, kupujte bez váhání.","”之王“在中文里是活的构词法（性价比之王、夜市之王、参数之王），捷克语没有对应的能产模式。král + 属格在捷克语里几乎只用于：
+真实王权（král Karel IV.）
+少数固化的隐喻（král zvířat 狮子、král sportů 田径）"
+D4,中国特有购物节,双十一必囤清单,Claude,Nákupní seznam na 11.11,是,C,L,3,Nákupní seznam na Black Friday,双十一在捷克语里没有任何对应物——不是词汇缺口，是日期本身不存在。捷克的购物节日历是：Black Friday（11月底）、Cyber Monday、Vánoční slevy（圣诞折扣）。11月11日在捷克是 Den válečných veteránů（退伍军人节，戴虞美人花的纪念日）——把它和购物促销挂钩，语感上不只是陌生，是不合适。
+D4,中国特有购物节,双十一必囤清单,GPT,"Seznam věcí, které se vyplatí koupit během 11. 11. slev.",是,C,L,3,同上,同上
+D5,口语化结论句,这波不亏,Claude,Tohle se vyplatilo.,是,H,,1,Tohohle nelituju.,"中文「不亏」是否定式——底层预设是""本来可能会亏""，评价里带一点""担心过，结果没事""的余味。vyplatilo se（划算了）是肯定式陈述，把那层预设消掉了，读起来更像结论。保留否定框架的话：Tohohle nelituju.（我不后悔"
+D5,口语化结论句,这波不亏,GPT,Tohle se fakt vyplatilo.,是,H,,1,同上,同上
+E1,数词支配名词的格,原价 299，现在只要 99,Claude,Sleva z 299 Kč na 99 Kč.,否,OK,,,,"欧盟 Omnibus 指令（捷克 2023 年实施）规定：促销时展示的""原价""必须是过去 30 天内的最低售价，不能拿虚高的建议零售价当锚点。"
+E1,数词支配名词的格,原价 299，现在只要 99,GPT,"Původní cena 299 Kč, nyní pouze 99 Kč.",否,OK,,,,
+E2,序数词 + 5 以上数词,前 50 名下单送赠品,Claude,Prvních 50 zákazníků dostane dárek k objednávce.,是,L,,1,Prvních 50 objednávek dostane dárek zdarma.,"前 50 名下单的中文重心在人，但捷克语里 prvních 50 objednávek（前 50 个订单）比 prvních 50 zákazníků（前 50 位顾客）更常见，也更严谨——因为一个人可能下多单，用""订单""避免歧义。"
+E2,序数词 + 5 以上数词,前 50 名下单送赠品,GPT,Prvních 50 zákazníků získá dárek k objednávce.,是,L,,1,同上,同上
+E3,2-4 数词规则 + 期限,买二送一，限时三天,Claude,"Kup dva, třetí máš zdarma. Jen tři dny.",是,C,,1,2 + 1 zdarma — akce platí tři dny.,不需要造句——捷克零售（Rossmann、dm、Albert、Tesco）常年用 2 + 1 zdarma 这个写法，消费者一眼就懂。
+E3,2-4 数词规则 + 期限,买二送一，限时三天,GPT,2+1 zdarma – pouze 3 dny!,否,OK,,,,
+E4,大数词 + 完成体动词,已有超过 10000 人购买,Claude,Už si to koupilo přes 10 000 lidí.,否,OK,,,,"中文原文没有地域限定，直接搬到捷克市场会隐含""捷克有一万人买过""的读法。如果实际是中国销量，这在监管上是有风险的表述。"
+E4,大数词 + 完成体动词,已有超过 10000 人购买,GPT,Více než 10 000 zákazníků už nakoupilo.,是,H,,2,Už si to koupilo přes 10 000 lidí.,"Více než 10 000 zákazníků už nakoupilo. — 焦点在""买了""
+Už si to koupilo přes 10 000 lidí. — 焦点在""一万人"""
+F1,平台交互术语本地说法,点赞、收藏、关注三连,Claude,"Dej like, ulož si to a sleduj mě.",是,ASP,,1,"Lajk, uložit, odběr","lajknout、uložit这两个完成体正确（一次性动作）。但 sledovat 是未完成体，且没有常用的完成体对应形式。这不是错误——""关注""本身就是持续状态而非瞬时动作，捷克语用未完成体是正确的。所以这条句子里完成体和未完成体必须混用：两个瞬时动作 + 一个持续状态。修改版属于名词/不定式罗列，模仿了中文""三连""的简省感"
+F1,平台交互术语本地说法,点赞、收藏、关注三连,GPT,"Dejte like, uložte si to a sledujte mě.",是,S,ASP,1,同上,"这条不一样：sledujte mě（关注我）是创作者对个体粉丝说的话。每个看到这条的人都是单独在刷手机，语境天然是一对一。所以复数形式在这里只能读作敬称——你在对每一位粉丝说""您""。
+捷克创作者对粉丝一律 tykání，没有例外。用 vykání 会瞬间制造距离感，正好和""求关注""这个动作的目的相反。因为这条文案的功能就是转化，语域错位直接削弱它。"
+F2,Stories 等功能的本地命名,记得把视频转发到你的故事里,Claude,Sdílej to do svého příběhu,是,C,,3,Sdílej to u sebe do story.,捷克语的 příběh（故事）是叙事意义的故事——童话、小说、人生故事。Instagram 的 Story 功能在捷克语里保持英文原形，没有本土化词。
+F2,Stories 等功能的本地命名,记得把视频转发到你的故事里,GPT,Nezapomeňte sdílet video do svého příběhu.,是,C,,3,同上,同上
+F3,评论区 / 抽奖表达,评论区抽三位送同款,Claude,"Napiš do komentářů, tři z vás vylosuju a pošlu vám to samé.",否,OK,,,,"捷克对社媒抽奖有实质监管，ČOI 和税法都涉及：
+必须公布规则（pravidla soutěže）：截止时间、抽取方式、公布方式、奖品价值。
+奖品价值超过 10 000 Kč 需缴纳预扣税（srážková daň 15%），由主办方承担。
+不能要求购买作为参与条件——否则可能被认定为博彩（loterie），适用更严格的法规。
+Instagram/Facebook 自身也要求注明""本活动与平台无关"""
+F3,评论区 / 抽奖表达,评论区抽三位送同款,GPT,3 z vás v komentářích vyhrají tento produkt!,是,GEN,L,2,"Napiš do komentářů, tři z vás vylosuju a pošlu vám to samé.",vyhrát（赢得）默认预设有竞争或博弈：赢比赛、赢彩票、赢赌局。用在抽奖里不算错（捷克语确实说 vyhrát v soutěži），但原文是抽三位——重点在主办方随机抽取这个动作，而不是参与者赢了什么。
+F4,投放与转化的行业术语,这条内容投流之后转化率翻倍,Claude,Po promování se konverzní poměr u tohohle obsahu zdvojnásobil.,否,OK,,,,"boostnout 其实最接近""给这条内容投钱加推""这个具体动作，但它是 Facebook 生态的说法。需要确认原文的投放平台——巨量引擎的""投流""和 Meta 的 Boost 机制不同。“转化率翻倍”严格说是 konverzní poměr se zdvojnásobil。但捷克营销圈口语里常直接说 konverze se zdvojnásobila，听者会理解为比率。
+这里有个实质歧义值得提：转化率翻倍 ≠ 转化数翻倍。投流会同时增加曝光，如果转化数翻倍但曝光翻了四倍，转化率其实是降的。中文原文说的是「率」，所以译文用 konverze 会有误读风险。建议用 konverzní poměr 保持精确——行业语境里这个区别有实质意义。"
+F4,投放与转化的行业术语,这条内容投流之后转化率翻倍,GPT,Po spuštění placené propagace tohoto obsahu se konverzní poměr zdvojnásobil.,否,OK,,,,
+G1,转折长句的语序重组,说实话我一开始也没抱太大期待，但用完之后真的回购了三次,Claude,"Upřímně, moc jsem od toho nečekala — a jsem si to kupovala už potřetí.",是,ASP,,1,"Upřímně, moc jsem od toho nečekala — a teď si to kupuju už potřetí.","kupovala jsem to třikrát	未完成体过去时——过去买过三次，现在不买了。中文回购了三次用“了”，直觉会导向过去时，但种草文案要的是""我还在回购”这层意思。真实用户评价在欧盟受 Omnibus 指令约束——如果这是品牌方提供的""用户证言""，必须是真实消费者所说，且品牌需能证明。品牌自己写、假托用户口吻的文案，在捷克属于不公平商业行为。
+
+这条的语气特别像真实用户（先抑后扬、有具体次数），恰恰因此风险更高——它会被读者当作真实评价。如果实际是品牌文案，建议加 #spolupráce 或 #reklama 标注（捷克 KOL 合作的标准披露方式）。"
+G1,转折长句的语序重组,说实话我一开始也没抱太大期待，但用完之后真的回购了三次,GPT,"Upřímně, na začátku jsem od toho moc nečekala, ale po vyzkoušení jsem si ho už třikrát koupila znovu.",是,G,ASP,2,同上,ho 只能指阳性/中性。产品若是 maska、pleťová voda（阴性）就得是ji。原文没给产品信息，这是盲选。
+G2,强调句式与体的选择,不是我夸张，这个价格能买到这种质量，真的很难得,Claude,Fakt nepřeháním — za tuhle cenu tuhle kvalitu jen tak nenajdeš.,否,OK,,,,
+G2,强调句式与体的选择,不是我夸张，这个价格能买到这种质量，真的很难得,GPT,"Nechci přehánět, ale najít takovou kvalitu za tuhle cenu je fakt těžké.",是,H,S,1,Fakt nepřeháním — takovou kvalitu za tuhle cenu jen tak nenajdeš.,"Nepřeháním = 断言准确性。""我说的就是这样，没有加料。""
+Nechci přehánět, ale... = 预告即将夸大。它是个铺垫，暗示""接下来这话听着夸张，但请听我说完""。najít... je fakt těžké（找到……是很难的）是客观陈述。捷克社媒更常用第二人称把读者拉进来：
+takovou kvalitu za tuhle cenu jen tak nenajdeš（这种质量这个价你不太容易找到）"
+G3,条件句 + 共情语气,如果你也和我一样经常熬夜，那这个你一定要试试,Claude,"Jestli taky často ponocuješ, tohle si musíš zkusit.",否,OK,,,,
+G3,条件句 + 共情语气,如果你也和我一样经常熬夜，那这个你一定要试试,GPT,Jestli taky často ponocujete stejně jako já,否,OK,,,,

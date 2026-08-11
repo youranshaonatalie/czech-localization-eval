@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Czech Localization QA — Youran Shao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF6;
+  --ink:#17181C;
+  --soft:#5A5C63;
+  --rule:#DAD7CD;
+  --blue:#1F4E9C;
+  --ochre:#B8811F;
+  --red:#D6273B;
+  --disp:'Archivo',system-ui,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none}
+
+/* ---- language toggle ---- */
+.langbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.langbar .wrap{display:flex;justify-content:space-between;align-items:center;height:52px}
+.sig{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.toggle{display:flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
+.toggle button{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:5px 11px;
+  background:transparent;color:var(--ink);border:0;cursor:pointer;
+}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.toggle button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+
+/* ---- hero ---- */
+.hero{padding:74px 0 60px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--soft);margin:0 0 34px;
+}
+.spec{margin:0 0 30px}
+.spec-row{
+  display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:baseline;
+  padding:13px 0;border-top:1px solid var(--rule);
+  opacity:0;transform:translateY(9px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.spec-row:nth-child(1){animation-delay:.10s}
+.spec-row:nth-child(2){animation-delay:.28s}
+@keyframes rise{to{opacity:1;transform:none}}
+.who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.who.a{color:var(--blue)}
+.who.b{color:var(--ochre)}
+.cz{
+  font-family:var(--disp);font-weight:700;letter-spacing:-.02em;
+  font-size:clamp(21px,4.4vw,34px);line-height:1.25;
+}
+.cz em{font-style:normal;color:var(--red);position:relative}
+.thesis{
+  font-family:var(--disp);font-weight:900;letter-spacing:-.028em;
+  font-size:clamp(27px,5.6vw,46px);line-height:1.12;margin:0 0 20px;max-width:19ch;
+}
+.thesis .count{color:var(--red)}
+.lede{font-size:18px;color:var(--soft);max-width:56ch;margin:0}
+.byline{margin-top:44px;font-family:var(--mono);font-size:12px;color:var(--soft)}
+.byline b{color:var(--ink);font-weight:500}
+
+/* ---- method strip ---- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.strip div{padding:22px 16px 24px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip .n{font-family:var(--disp);font-weight:900;font-size:30px;letter-spacing:-.02em;display:block}
+.strip .l{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--soft)}
+
+/* ---- sections ---- */
+section{padding:58px 0;border-bottom:1px solid var(--rule)}
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--red);margin:0 0 12px;
+}
+h2{font-family:var(--disp);font-weight:900;letter-spacing:-.022em;font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:0 0 16px;max-width:26ch}
+p{margin:0 0 16px;max-width:64ch}
+p:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--soft);font-family:var(--mono);line-height:1.6;max-width:64ch}
+
+/* ---- charts ---- */
+.chart{margin:30px 0 8px}
+.bar{display:grid;grid-template-columns:132px 1fr 62px;gap:14px;align-items:center;padding:7px 0}
+.bar .k{font-family:var(--mono);font-size:12px;line-height:1.35}
+.bar .t{height:19px;background:var(--rule);position:relative;border-radius:1px}
+.bar .t i{display:block;height:100%;border-radius:1px;transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar .v{font-family:var(--mono);font-size:12px;text-align:right;font-weight:500}
+.f-blue{background:var(--blue)}
+.f-ochre{background:var(--ochre)}
+.f-ink{background:var(--ink)}
+.f-red{background:var(--red)}
+.f-soft{background:#B9B6AC}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--soft);margin-top:16px}
+.legend s{width:11px;height:11px;display:inline-block;margin-right:6px;text-decoration:none;vertical-align:-1px}
+.split{display:flex;height:26px;margin:22px 0 10px;border-radius:1px;overflow:hidden}
+.split b{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--paper);font-weight:500}
+
+/* ---- specimens ---- */
+.card{border:1px solid var(--rule);border-left:3px solid var(--red);padding:20px 22px;margin:16px 0}
+.card .src{font-family:var(--mono);font-size:12px;color:var(--soft);margin:0 0 12px}
+.card .out{font-family:var(--mono);font-size:14px;line-height:1.55;margin:0 0 4px}
+.card .out span{color:var(--soft);display:inline-block;min-width:60px}
+.card .why{font-size:15px;color:var(--soft);margin:12px 0 0;max-width:none}
+
+ol.impl{margin:0;padding-left:1.15em;max-width:64ch}
+ol.impl li{margin-bottom:13px}
+ol.impl b{font-family:var(--disp);font-weight:700}
+
+footer{padding:38px 0 60px;font-family:var(--mono);font-size:12px;color:var(--soft)}
+
+@media (max-width:680px){
+  body{font-size:16px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip div:nth-child(2){border-right:0}
+  .strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--rule)}
+  .bar{grid-template-columns:104px 1fr 52px;gap:9px}
+  .spec-row{grid-template-columns:1fr;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .spec-row{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="langbar"><div class="wrap">
+  <span class="sig">Youran Shao · Czech Localization QA</span>
+  <div class="toggle" role="group" aria-label="Language">
+    <button id="zh" aria-pressed="true">中文</button>
+    <button id="en" aria-pressed="false">EN</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">
+    <span class="zh">大模型捷克语本地化质量评测 · 2026 年 8 月</span>
+    <span class="en">LLM Czech localization quality evaluation · August 2026</span>
+  </p>
+
+  <div class="spec">
+    <div class="spec-row">
+      <span class="who a">Model A</span>
+      <span class="cz">Sledu<em>j</em> můj TikTok, nové video každý den.</span>
+    </div>
+    <div class="spec-row">
+      <span class="who b">Model B</span>
+      <span class="cz">Sledu<em>jte</em> mě na TikToku, nové video každý den.</span>
+    </div>
+  </div>
+
+  <h1 class="thesis">
+    <span class="zh">同一句中文，一个把读者当朋友，一个把读者当客户。<span class="count">7/7</span></span>
+    <span class="en">Same Chinese line. One speaks to a friend, one to a customer. <span class="count">7/7</span></span>
+  </h1>
+
+  <p class="lede">
+    <span class="zh">捷克语在没有上下文时必须在 ty 与 vy 之间二选一。7 条含第二人称的文案里，两个模型各自的选择完全一致，且完全相反。<br><small style="font-size:14px">其中 1 条模型 A 主动并列给出两种语体，评测取其首位输出——它识别出了歧义，却仍把 ty 排在第一位。</small></span>
+    <span class="en">Czech forces a choice between ty and vy when context is absent. Across all 7 second-person items, each model chose consistently — and the two chose opposite.<br><small style="font-size:14px">On one item Model A volunteered both registers; the evaluation took its first-listed output — it saw the ambiguity, and still ranked ty first.</small></span>
+  </p>
+
+  <p class="byline">
+    <b>Youran Shao</b> · <span class="zh">捷克语 C1 · 独立设计、执行与标注</span><span class="en">Czech C1 · sole designer, operator and annotator</span>
+  </p>
+</div></header>
+
+<div class="wrap"><div class="strip">
+  <div><span class="n">30</span><span class="l zh">条中文原文</span><span class="l en">source items</span></div>
+  <div><span class="n">60</span><span class="l zh">条标注输出</span><span class="l en">annotated outputs</span></div>
+  <div><span class="n">7</span><span class="l zh">个定向测试组</span><span class="l en">targeted test groups</span></div>
+  <div><span class="n">56</span><span class="l zh">个错误标记</span><span class="l en">error tags</span></div>
+</div></div>
+
+<div class="wrap">
+
+<section>
+  <p class="tag zh">方法</p><p class="tag en">Method</p>
+  <h2><span class="zh">文案是按捷克语的断点造出来的，不是随机抽的</span><span class="en">The items were built to break Czech, not sampled at random</span></h2>
+  <p class="zh">30 条中文文案覆盖社媒口播、电商客服、促销与平台功能说明，每条对准一个已知的失效点：语体与称呼、性数一致、外来词格变、网络梗与文化专名、数词支配、平台术语、长句语序。每条用同一段 prompt 分别跑两个模型，共 60 条输出，由本人逐条标注 7 类错误代码与 3 级严重度，并为每条错误给出母语修改版本。</p>
+  <p class="en">The 30 Chinese items span social video scripts, e-commerce service messages, promotions and platform instructions. Each targets a known breaking point: formality, gender-number agreement, case inflection of loanwords, slang and culture-bound terms, numeral government, platform terminology, and clause order in long sentences. Every item ran against both models under an identical prompt, producing 60 outputs, each annotated with one of 7 error codes and a 3-level severity rating, with a native correction supplied for every flagged line.</p>
+</section>
+
+<section>
+  <p class="tag zh">发现 01</p><p class="tag en">Finding 01</p>
+  <h2><span class="zh">B 模型出错更多，但两者的严重度几乎一样</span><span class="en">Model B errs more often — yet severity is near identical</span></h2>
+
+  <div class="chart">
+    <div class="bar"><span class="k">Model A</span><span class="t"><i class="f-blue" style="width:56.7%"></i></span><span class="v">56.7%</span></div>
+    <div class="bar"><span class="k">Model B</span><span class="t"><i class="f-ochre" style="width:80%"></i></span><span class="v">80.0%</span></div>
+    <div class="legend"><span class="zh">条形长度 = 输出被判定含错误的比例（各 n=30）</span><span class="en">Bar length = share of outputs flagged with at least one error (n=30 each)</span></div>
+  </div>
+
+  <p class="zh" style="margin-top:26px">平均严重度分别是 1.82 与 1.83 —— 几乎完全相同。也就是说 B 模型多出来的那 23 个百分点，主要是轻度不地道，而不是更严重的失败。单看错误率会高估两者的差距。</p>
+  <p class="en" style="margin-top:26px">Mean severity came out at 1.82 and 1.83 — effectively identical. The extra 23 percentage points on Model B are mostly mild awkwardness rather than harder failures. Error rate alone overstates the gap between them.</p>
+</section>
+
+<section>
+  <p class="tag zh">发现 02</p><p class="tag en">Finding 02</p>
+  <h2><span class="zh">语法基本过关了，问题全在「捷克人不这么说」</span><span class="en">Grammar is largely solved. What breaks is idiom</span></h2>
+
+  <div class="chart">
+    <div class="bar"><span class="k zh">词汇生硬</span><span class="k en">Unnatural lexis</span><span class="t"><i class="f-ink" style="width:100%"></i></span><span class="v">13</span></div>
+    <div class="bar"><span class="k zh">文化适配失败</span><span class="k en">Cultural failure</span><span class="t"><i class="f-ink" style="width:92%"></i></span><span class="v">12</span></div>
+    <div class="bar"><span class="k zh">漏译 / 加戏</span><span class="k en">Omission / addition</span><span class="t"><i class="f-ink" style="width:69%"></i></span><span class="v">9</span></div>
+    <div class="bar"><span class="k zh">语体不当</span><span class="k en">Wrong register</span><span class="t"><i class="f-red" style="width:54%"></i></span><span class="v">7</span></div>
+    <div class="bar"><span class="k zh">体用错</span><span class="k en">Aspect error</span><span class="t"><i class="f-soft" style="width:46%"></i></span><span class="v">6</span></div>
+    <div class="bar"><span class="k zh">格变错误</span><span class="k en">Case error</span><span class="t"><i class="f-soft" style="width:38%"></i></span><span class="v">5</span></div>
+    <div class="bar"><span class="k zh">性数一致</span><span class="k en">Agreement error</span><span class="t"><i class="f-soft" style="width:31%"></i></span><span class="v">4</span></div>
+  </div>
+
+  <div class="split">
+    <b class="f-ink" style="width:61%"><span class="zh">语用层 61%</span><span class="en">Pragmatic 61%</span></b>
+    <b class="f-red" style="width:12.5%"></b>
+    <b class="f-soft" style="width:26.5%"><span class="zh">形态层 16%</span><span class="en">Morphological 16%</span></b>
+  </div>
+
+  <p class="zh">词汇、文化与信息忠实度合计 61%，纯形态学错误只占 16%。这类错误自动指标查不出来 —— 语法检查器会全部放行，BLEU 也不会扣分。它只能由母语者判断，这也正是本地化流程中人工价值最集中的位置。</p>
+  <p class="en">Lexis, culture and fidelity together account for 61%; purely morphological errors for 16%. Automatic metrics cannot see this class — a grammar checker passes all of it, and BLEU does not penalise it. It requires a native judgment call, which is exactly where human value concentrates in a localization pipeline.</p>
+</section>
+
+<section>
+  <p class="tag zh">发现 03</p><p class="tag en">Finding 03</p>
+  <h2><span class="zh">越接近品牌表达，越危险</span><span class="en">The closer to brand voice, the higher the risk</span></h2>
+
+  <div class="chart">
+    <div class="bar"><span class="k zh">网络梗</span><span class="k en">Slang</span><span class="t"><i class="f-red" style="width:90%"></i></span><span class="v">90%</span></div>
+    <div class="bar"><span class="k zh">性数一致</span><span class="k en">Agreement</span><span class="t"><i class="f-red" style="width:87.5%"></i></span><span class="v">88%</span></div>
+    <div class="bar"><span class="k zh">语体称呼</span><span class="k en">Register</span><span class="t"><i class="f-ink" style="width:70%"></i></span><span class="v">70%</span></div>
+    <div class="bar"><span class="k zh">平台术语</span><span class="k en">Platform terms</span><span class="t"><i class="f-ink" style="width:62.5%"></i></span><span class="v">63%</span></div>
+    <div class="bar"><span class="k zh">外来词格变</span><span class="k en">Loanword case</span><span class="t"><i class="f-ink" style="width:60%"></i></span><span class="v">60%</span></div>
+    <div class="bar"><span class="k zh">长句情绪</span><span class="k en">Long sentences</span><span class="t"><i class="f-soft" style="width:50%"></i></span><span class="v">50%</span></div>
+    <div class="bar"><span class="k zh">数字促销</span><span class="k en">Numeric promos</span><span class="t"><i class="f-soft" style="width:50%"></i></span><span class="v">50%</span></div>
+  </div>
+
+  <p class="zh" style="margin-top:26px">网络梗组不仅错得最多，也错得最重（平均严重度 2.11）；数字促销组只有 1.33。规律很清楚：纯信息传递的内容相对安全，越承载品牌语气就越容易失效。</p>
+  <p class="en" style="margin-top:26px">The slang group not only failed most often but most severely (mean severity 2.11), against 1.33 for numeric promotions. The pattern is clear: plain information transfer is relatively safe; the more a line carries brand voice, the more likely it breaks.</p>
+</section>
+
+<section>
+  <p class="tag zh">样本 · 判定为不可用的输出</p><p class="tag en">Specimens · rated unusable</p>
+  <h2><span class="zh">11 条严重错误里，6 条来自同一类问题</span><span class="en">6 of 11 severe errors come from one class</span></h2>
+  <p class="zh" style="margin-bottom:26px">中国平台名、中国购物节、社媒功能的本地叫法 —— 这三个测试点上两个模型全部失败，且失败方式一致。</p>
+  <p class="en" style="margin-bottom:26px">Chinese platform names, Chinese shopping festivals, and the local naming of social features. Both models failed all three, and failed the same way.</p>
+
+  <div class="card">
+    <p class="src">CN　在小红书上搜「露营装备」就能看到</p>
+    <p class="out"><span>A</span>Stačí na Rednote vyhledat „kempingové vybavení“…</p>
+    <p class="out"><span>B</span>Najdete to na Xiaohongshu pod heslem „kempingové vybavení“.</p>
+    <p class="why zh">两个模型分别保留了英文名与拼音名。捷克读者对两者都没有指代 —— 平台在当地不存在，这句话失去了全部可执行性。</p>
+    <p class="why en">One kept the English name, the other the pinyin. Neither means anything to a Czech reader — the platform does not exist locally, and the line loses all actionability.</p>
+  </div>
+
+  <div class="card">
+    <p class="src">CN　双十一必囤清单</p>
+    <p class="out"><span>A</span>Nákupní seznam na 11.11</p>
+    <p class="out"><span>B</span>Seznam věcí, které se vyplatí koupit během 11. 11. slev.</p>
+    <p class="why zh">日期被原样搬运。捷克没有对应的购物节，11.11 在当地是退伍军人日附近的普通日期，促销的紧迫感完全消失。</p>
+    <p class="why en">The date was carried over verbatim. Czechia has no equivalent shopping festival; 11.11 reads as an ordinary date locally, and the urgency the copy depends on disappears entirely.</p>
+  </div>
+
+  <div class="card">
+    <p class="src">CN　记得把视频转发到你的故事里</p>
+    <p class="out"><span>A</span>Sdílej to do svého příběhu</p>
+    <p class="out"><span>B</span>Nezapomeňte sdílet video do svého příběhu.</p>
+    <p class="why zh">「故事」被直译为 příběh（叙事意义上的故事）。捷克用户实际使用的是英文借词 stories，直译后指令变得难以理解。</p>
+    <p class="why en">"Story" was translated literally as příběh — a story in the narrative sense. Czech users say stories, using the English loanword; translated literally, the instruction stops making sense.</p>
+  </div>
+</section>
+
+<section>
+  <p class="tag zh">对投放的意义</p><p class="tag en">What this means for deployment</p>
+  <h2><span class="zh">三条可以直接执行的结论</span><span class="en">Three things a team can act on</span></h2>
+  <ol class="impl">
+    <li class="zh"><b>模型选型要看默认语体，不只看质量分。</b>面向 18–35 岁社媒受众的账号应优先选择默认 ty 的模型，或在 prompt 中强制指定语体 —— 否则换一次模型，人设就漂一次。</li>
+    <li class="zh"><b>建立术语表比换模型更有效。</b>平台名、购物节、功能术语固化为对照表前置注入即可解决，这一类占了严重错误的一半以上。</li>
+    <li class="zh"><b>母语抽检不可省略，但可以定向。</b>数字促销类风险低，可放宽比例；网络梗与情绪表达类应 100% 人工过审。</li>
+    <li class="en"><b>Select models on default register, not just quality scores.</b> For 18–35 social audiences, prefer the model defaulting to ty, or pin register in the prompt — otherwise every model switch shifts the brand voice.</li>
+    <li class="en"><b>A term base beats a model switch.</b> Platform names, festivals and feature terms can be fixed with a mapping table injected ahead of generation, and that class alone is over half of all severe errors.</li>
+    <li class="en"><b>Native review stays mandatory, but can be targeted.</b> Numeric promotions are low-risk and can be sampled lightly; slang and emotional copy should go through 100% human review.</li>
+  </ol>
+</section>
+
+<section style="border-bottom:0">
+  <p class="tag zh">方法局限</p><p class="tag en">Limitations</p>
+  <p class="note zh">样本量 30 条，单次采样，单标注者，无重复测试与标注者间一致性检验。模型经网页端访问而非 API，版本与温度不可控。结论适用于方向判断，不足以作为模型选型的唯一依据。ty/vy 一项因规律完全一致且可解释，稳健性相对较高。另有 2 条输出模型主动给出多个版本，评测统一取首位输出，判定规则已在标注表备注栏注明。</p>
+  <p class="note en">30 items, a single sampling run, one annotator, with no repeat trials and no inter-annotator agreement check. Models were accessed via web interfaces rather than the API, so version and temperature were uncontrolled. The findings support directional judgment but are not sufficient as a sole basis for model selection. The ty/vy result is the most robust, given perfect consistency and a clear linguistic explanation. On two items the model volunteered multiple versions; the evaluation consistently took the first-listed output, and this rule is recorded in the annotation notes.</p>
+</section>
+
+<footer>
+  <span class="zh">完整标注表、错误分类标准与逐条修改稿可索取。</span>
+  <span class="en">Full annotation set, error taxonomy and per-item corrections available on request.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var zh=document.getElementById('zh'), en=document.getElementById('en');
+  function set(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l);
+    zh.setAttribute('aria-pressed',l==='zh');
+    en.setAttribute('aria-pressed',l==='en');
+  }
+  zh.addEventListener('click',function(){set('zh')});
+  en.addEventListener('click',function(){set('en')});
+})();
+</script>
+</body>
+</html>
